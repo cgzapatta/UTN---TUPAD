@@ -1,0 +1,168 @@
+#1
+precios_frutas = {
+    "Banana": 1200,
+    "Ananá": 2500,
+    "Melón": 3000,
+    "Uva": 1450
+}
+
+precios_frutas["Naranja"] = 1200
+precios_frutas["Manzana"] = 1500
+precios_frutas["Pera"] = 2300
+
+print(precios_frutas)
+
+#2
+precios_frutas["Banana"] = 1330
+precios_frutas["Manzana"] = 1700
+precios_frutas["Melón"] = 2800
+
+print(precios_frutas)
+
+#3
+frutas = list(precios_frutas.keys())
+
+print(frutas)
+
+#4
+contactos = {}
+
+for i in range(5):
+    nombre = input("Nombre: ")
+    telefono = input("Teléfono: ")
+
+    contactos[nombre] = telefono
+
+buscar = input("Buscar contacto: ")
+
+if buscar in contactos:
+    print(contactos[buscar])
+
+else:
+    print("No existe el contacto")
+
+#5
+frase = input("Ingrese una frase: ")
+
+palabras = frase.split()
+
+unicas = set(palabras)
+
+print(unicas)
+
+contador = {}
+
+for palabra in palabras:
+
+    if palabra in contador:
+        contador[palabra] += 1
+
+    else:
+        contador[palabra] = 1
+
+print(contador)
+
+#6
+alumnos = {}
+
+for i in range(3):
+
+    nombre = input("Alumno: ")
+
+    notas = (
+        float(input("Nota 1: ")),
+        float(input("Nota 2: ")),
+        float(input("Nota 3: "))
+    )
+
+    alumnos[nombre] = notas
+
+for alumno, notas in alumnos.items():
+
+    promedio = sum(notas) / 3
+
+    print(alumno, promedio)
+
+#7
+asistencias = [
+    "Ana",
+    "Luis",
+    "Pedro",
+    "Ana",
+    "Luis",
+    "Ana"
+]
+
+print(asistencias)
+
+print(set(asistencias))
+
+asistencias_contar = {}
+
+for persona in asistencias:
+
+    if persona in asistencias_contar:
+        asistencias_contar[persona] += 1
+
+    else:
+        asistencias_contar[persona] = 1
+
+print(asistencias_contar)
+
+#8
+stock = {
+    "Mouse": 10,
+    "Teclado": 5
+}
+
+producto = input("Producto: ")
+
+if producto in stock:
+
+    print(stock[producto])
+
+    agregar = int(input("Agregar unidades: "))
+
+    stock[producto] += agregar
+
+else:
+
+    cantidad = int(input("Stock inicial: "))
+
+    stock[producto] = cantidad
+
+print(stock)
+
+#9
+agenda = {
+    ("Lunes", "10:00"): "Reunión",
+    ("Martes", "15:00"): "Python",
+    ("Viernes", "18:00"): "Gym"
+}
+
+dia = input("Día: ")
+hora = input("Hora: ")
+
+clave = (dia, hora)
+
+if clave in agenda:
+    print(agenda[clave])
+
+else:
+    print("No hay actividad")
+
+
+#10
+paises = {
+    "Argentina": "Buenos Aires",
+    "Brasil": "Brasilia",
+    "Chile": "Santiago"
+}
+
+capitales = {}
+
+for pais, capital in paises.items():
+
+    capitales[capital] = pais
+
+print(capitales)
