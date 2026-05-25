@@ -1,0 +1,89 @@
+#1
+with open("productos.txt", "w") as archivo:
+
+    archivo.write("Lapicera,120.5,30\n")
+    archivo.write("Cuaderno,350,15\n")
+    archivo.write("Regla,80,20\n")
+
+#2
+with open("productos.txt", "r") as archivo:
+
+    for linea in archivo:
+
+        datos = linea.strip().split(",")
+
+        nombre = datos[0]
+        precio = datos[1]
+        cantidad = datos[2]
+
+        print(f"Producto: {nombre} | Precio: ${precio} | Cantidad: {cantidad}")
+
+#3
+with open("productos.txt", "r") as archivo:
+
+    for linea in archivo:
+
+        datos = linea.strip().split(",")
+
+        nombre = datos[0]
+        precio = datos[1]
+        cantidad = datos[2]
+
+        print(f"Producto: {nombre} | Precio: ${precio} | Cantidad: {cantidad}")
+
+nuevo_nombre = input("Ingrese nombre del producto: ")
+nuevo_precio = input("Ingrese precio: ")
+nueva_cantidad = input("Ingrese cantidad: ")
+
+with open("productos.txt", "a") as archivo:
+
+    archivo.write(f"{nuevo_nombre},{nuevo_precio},{nueva_cantidad}\n")
+
+#4
+productos = []
+
+with open("productos.txt", "r") as archivo:
+
+    for linea in archivo:
+
+        datos = linea.strip().split(",")
+
+        producto = {
+            "nombre": datos[0],
+            "precio": float(datos[1]),
+            "cantidad": int(datos[2])
+        }
+
+        productos.append(producto)
+
+print(productos)
+
+#5
+buscar = input("Ingrese el nombre del producto a buscar: ")
+
+encontrado = False
+
+for producto in productos:
+
+    if producto["nombre"].lower() == buscar.lower():
+
+        print("Producto encontrado:")
+        print(f"Nombre: {producto['nombre']}")
+        print(f"Precio: ${producto['precio']}")
+        print(f"Cantidad: {producto['cantidad']}")
+
+        encontrado = True
+
+if encontrado == False:
+    print("Producto no encontrado")
+
+#6
+with open("productos.txt", "w") as archivo:
+
+    for producto in productos:
+
+        linea = f"{producto['nombre']},{producto['precio']},{producto['cantidad']}\n"
+
+        archivo.write(linea)
+
+print("Productos guardados correctamente")
