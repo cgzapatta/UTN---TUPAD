@@ -32,20 +32,31 @@ def buscar_herramienta(inventario, nombre):
     return None
 
 
-# Esta función muestra error técnico + mensaje de usuario
+# Esta función muestra mensajes de error amigables
 def manejar_error(error):
     print(error)
-    print("Valor ingresado incorrecto. Operación cancelada.")
+
+
+# Esta función solicita un número entero una sola vez
+def pedir_entero(prompt):
+
+    try:
+        return int(input(prompt))
+
+    except ValueError:
+        raise ValueError("Debe ingresar un número entero.")
 
 
 # Esta función fuerza a que el usuario ingrese un número entero válido (repite hasta lograrlo)
 def pedir_entero_strict(prompt):
+
     while True:
+
         try:
             return int(input(prompt))
-        except ValueError as error:
-            print(error)
-            print("Valor ingresado incorrecto. Intente nuevamente.")
+
+        except ValueError:
+            print("Debe ingresar un número entero.")
 
 
 # Esta opción permite realizar la carga inicial de herramientas
@@ -58,7 +69,7 @@ def cargar_herramientas(inventario):
         return
 
     try:
-        cantidad = int(input("\n¿Cuántas herramientas desea cargar?: "))
+        cantidad = pedir_entero("\n¿Cuántas herramientas desea cargar?: ")
 
         if cantidad <= 0:
             raise ValueError("La cantidad debe ser mayor a cero.")
@@ -73,7 +84,9 @@ def cargar_herramientas(inventario):
     while cargadas < cantidad:
 
         try:
-            nombre = input(f"\nIngrese el nombre de la herramienta [{cargadas + 1}/{cantidad}]: ")
+            nombre = input(
+                f"\nIngrese el nombre de la herramienta [{cargadas + 1}/{cantidad}]: "
+            )
 
             if nombre.strip() == "":
                 raise ValueError("El nombre no puede estar vacío.")
@@ -99,7 +112,6 @@ def cargar_herramientas(inventario):
 
         except ValueError as error:
             manejar_error(error)
-            return
 
 
 # Acá se muestra el contenido completo del inventario
@@ -158,7 +170,7 @@ def reporte_agotados(inventario):
 
     if not hay_agotados:
         print("\nNo hay productos agotados.")
-
+        
 
 # En esta función se agrega un único producto nuevo
 def alta_producto(inventario):
@@ -169,33 +181,38 @@ def alta_producto(inventario):
         print("\nPrimero debe realizar una carga inicial utilizando la opción 1.")
         return
 
-    try:
-        nombre = input("\nIngrese el nombre de la nueva herramienta: ")
+    while True:
 
-        if nombre.strip() == "":
-            raise ValueError("El nombre no puede estar vacío.")
+        try:
+            nombre = input("\nIngrese el nombre de la nueva herramienta: ")
 
-        if buscar_herramienta(inventario, nombre) is not None:
-            raise ValueError("La herramienta ya existe.")
+            if nombre.strip() == "":
+                raise ValueError("El nombre no puede estar vacío.")
 
-        stock = pedir_entero_strict("Ingrese el stock inicial: ")
+            if buscar_herramienta(inventario, nombre) is not None:
+                raise ValueError("La herramienta ya existe.")
 
-        if stock < 0:
-            raise ValueError("El stock no puede ser negativo.")
+            stock = pedir_entero_strict("Ingrese el stock inicial: ")
 
-        herramienta = {
-            "herramienta": nombre.strip(),
-            "cantidad": stock
-        }
+            if stock < 0:
+                raise ValueError("El stock no puede ser negativo.")
 
-        inventario.append(herramienta)
+            herramienta = {
+                "herramienta": nombre.strip(),
+                "cantidad": stock
+            }
 
-        print("Producto agregado correctamente.")
-        print()
-        mostrar_herramienta(herramienta)
+            inventario.append(herramienta)
 
-    except ValueError as error:
-        manejar_error(error)
+            print("Producto agregado correctamente.")
+            print()
+
+            mostrar_herramienta(herramienta)
+
+            break
+
+        except ValueError as error:
+            manejar_error(error)
 
 
 # Acá se registran ventas o ingresos de mercadería
@@ -219,36 +236,36 @@ def actualizar_stock(inventario):
     print("2. Ingreso")
 
     try:
-        opcion = int(input("\nSeleccione una opción: "))
+
+        opcion = pedir_entero("\nSeleccione una opción: ")
 
         if opcion not in (1, 2):
             raise ValueError("Opción inválida.")
 
+        cantidad = pedir_entero_strict("Ingrese la cantidad: ")
+
+        if cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor a cero.")
+
+        if opcion == 1:
+
+            if herramienta["cantidad"] - cantidad < 0:
+                raise ValueError("Stock insuficiente para realizar la venta.")
+
+            herramienta["cantidad"] -= cantidad
+
+            print("\nVenta realizada correctamente.\n")
+            mostrar_herramienta(herramienta)
+
+        else:
+
+            herramienta["cantidad"] += cantidad
+
+            print("\nIngreso realizado correctamente.\n")
+            mostrar_herramienta(herramienta)
+
     except ValueError as error:
         manejar_error(error)
-        return
-
-    cantidad = pedir_entero_strict("Ingrese la cantidad: ")
-
-    if cantidad <= 0:
-        print("Cantidad inválida.")
-        return
-
-    if opcion == 1:
-
-        if herramienta["cantidad"] - cantidad < 0:
-            print("Stock insuficiente.")
-            return
-
-        herramienta["cantidad"] -= cantidad
-        print("\nVenta realizada correctamente.\n")
-        mostrar_herramienta(herramienta)
-
-    else:
-
-        herramienta["cantidad"] += cantidad
-        print("\nIngreso realizado correctamente.\n")
-        mostrar_herramienta(herramienta)
 
 
 # Esta función muestra el menú principal del sistema
@@ -276,7 +293,8 @@ while True:
     mostrar_menu()
 
     try:
-        opcion = int(input("\nSeleccione una opción: "))
+
+        opcion = pedir_entero("\nSeleccione una opción: ")
 
         if opcion < 1 or opcion > 7:
             raise ValueError("La opción debe estar entre 1 y 7.")
